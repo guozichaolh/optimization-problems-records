@@ -1,0 +1,34 @@
+=== 1. AST Security & Orthogonality Audit (python3 -B -O -I -S audit_verifiers_ast.py) ===
+V1 (verify_c50a_v1.py): 0 violations, 28 top-level defs
+V2 (verify_c50a_v2.py, fractions banned): 0 violations, 34 top-level defs
+Shared non-main defs: 0 []
+AST AUDIT PASS: 0 violations, 0 shared non-main defs.
+
+=== 2. Positive + 13 Planted-Error Negative Controls (python3 -B -O -I -S tests/test_verify_c50a.py) ===
+  [PASS] positive_control_pauli_bell: dual-accepted by V1 and V2
+  [PASS] NC01_weight_sum_mismatch: dual-rejected by V1 and V2
+  [PASS] NC02_negative_weight: dual-rejected by V1 and V2
+  [PASS] NC03_broken_tangent_frame: dual-rejected by V1 and V2
+  [PASS] NC04_broken_bloch_triple: dual-rejected by V1 and V2
+  [PASS] NC05_hyb_ps_unif_tau_lt_half: dual-rejected by V1 and V2
+  [PASS] NC06_hyb_ps_unif_degenerate_tau: dual-rejected by V1 and V2
+  [PASS] NC07_degenerate_ab_bin: dual-rejected by V1 and V2
+  [PASS] NC08_bin_b_gt_half: dual-rejected by V1 and V2
+  [PASS] NC09_corrupted_pauli_8x8: dual-rejected by V1 and V2
+  [PASS] NC10_corrupted_bell_4x4: dual-rejected by V1 and V2
+  [PASS] NC11_overtight_claimed_lb: dual-rejected by V1 and V2
+  [PASS] NC12_json_float_injection: dual-rejected by V1 and V2
+  [PASS] NC13_json_nan_injection: dual-rejected by V1 and V2
+ALL 14 TESTS PASSED (1 positive control + 13/13 dual-rejected negative controls).
+
+=== 3. Independent Verifier V1 (python3 -B -O -I -S verify_c50a_v1.py certificates/cert_c50a_record.json) ===
+V1 PASS (binary 2^96, Stormer-Gauss pi): C_50a >= 625827/1000000
+  Components: 13, Breakpoints: 47, Leaves: 15140 (R1=12842, R2=2297, R3=1), MaxDepth: 15
+  Min certified margin >= 99e-12, Elapsed: 71750 ms
+  SHA256: 89890ddf83083339668f98916e181033de75d9305399090e8297beb5dd29dac9
+
+=== 4. Algorithmically Orthogonal Verifier V2 (python3 -B -O -I -S verify_c50a_v2.py certificates/cert_c50a_record.json) ===
+V2 PASS (decimal 10^28, Machin pi, no fractions, R-to-L): C_50a >= 625827/1000000
+  Components: 13, Breakpoints: 47, Leaves: 15140 (R1=12842, R2=2297, R3=1), MaxDepth: 15
+  Min certified margin >= 99e-12, Elapsed: 26281 ms
+  SHA256: 89890ddf83083339668f98916e181033de75d9305399090e8297beb5dd29dac9
