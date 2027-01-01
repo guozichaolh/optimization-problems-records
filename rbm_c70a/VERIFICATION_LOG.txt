@@ -1,0 +1,31 @@
+AST CROSS-AUDIT PASSED: 0 violations in V1 (33 defs) and V2 (38 defs, fractions banned); 0 shared non-main definitions.
+=== C_70a ZERO-FLOAT VERIFICATION V1 PASSED ===
+  Certificate SHA-256: 1764cd1640c236182162787dcf5f1560bcd46b84b2902cc2a701e6e5e7d43384
+  Basis terms:         10 (5 families symbolically proven 1D-collapsible)
+  Surrogate order M:   5
+  Bernstein leaves:    op_L=6 (deg 334), op_R=5 (deg 331), env_L=5 (deg 145), env_R=7 (deg 144)
+  Target C_70 upper:   216899/125000 < SOTA 1735731/1000000
+  Target L_sym upper:  29689/100000
+=== C_70a ZERO-FLOAT ZERO-FRACTIONS VERIFICATION V2 PASSED ===
+  Certificate SHA-256:     1764cd1640c236182162787dcf5f1560bcd46b84b2902cc2a701e6e5e7d43384
+  Basis terms:             10 (5 families orthogonally proven)
+  Mobius-Descartes nodes:  op_L=6 (deg 334), op_R=5 (deg 331), env_L=5 (deg 145), env_R=7 (deg 144)
+  Target C_70 upper:       216899/125000 < SOTA 1735731/1000000
+  Target L_sym upper:      29689/100000
+test_01_ast_cross_audit (__main__.TestVerifyC70aDual.test_01_ast_cross_audit) ... ok
+test_02_dual_verification_passes (__main__.TestVerifyC70aDual.test_02_dual_verification_passes) ... ok
+test_03_nc_overclaimed_c70 (__main__.TestVerifyC70aDual.test_03_nc_overclaimed_c70) ... ok
+test_04_nc_overclaimed_lsym (__main__.TestVerifyC70aDual.test_04_nc_overclaimed_lsym) ... ok
+test_05_nc_not_beating_sota (__main__.TestVerifyC70aDual.test_05_nc_not_beating_sota) ... ok
+test_06_nc_decreased_basis_weight (__main__.TestVerifyC70aDual.test_06_nc_decreased_basis_weight) ... ok
+test_07_nc_decreased_C0 (__main__.TestVerifyC70aDual.test_07_nc_decreased_C0) ... ok
+test_08_nc_decreased_C2 (__main__.TestVerifyC70aDual.test_08_nc_decreased_C2) ... ok
+test_09_nc_invalid_cub2_k8 (__main__.TestVerifyC70aDual.test_09_nc_invalid_cub2_k8) ... ok
+test_10_nc_decreased_j0 (__main__.TestVerifyC70aDual.test_10_nc_decreased_j0) ... ok
+test_11_nc_float_literal_json (__main__.TestVerifyC70aDual.test_11_nc_float_literal_json) ... ok
+test_12_nc_duplicate_key_json (__main__.TestVerifyC70aDual.test_12_nc_duplicate_key_json) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 16.654s
+
+OK
