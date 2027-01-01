@@ -1,0 +1,37 @@
+=== 1. AST Security & Orthogonality Audit (python3 audit_verifiers_ast.py) ===
+V1 (verify_c42a_v1.py): 0 violations, 32 top-level defs
+V2 (verify_c42a_v2.py): 0 violations, 21 top-level defs
+Shared non-main defs between V1 and V2: 0 []
+AST AUDIT PASS: 0 violations, 0 shared non-main defs.
+
+=== 2. Positive + 12 Planted-Error Negative Controls (python3 tests/test_verify_c42a.py) ===
+Loading slab 0..2 .xz files for fast positive + negative control suite...
+  [PASS] positive_control_slab0: dual-accepted (299 leaves)
+  [PASS] neg_01_wrong_q: dual-rejected by V1 and V2
+  [PASS] neg_02_short_coverage: dual-rejected by V1 and V2
+  [PASS] neg_03_slab_gap: dual-rejected by V1 and V2
+  [PASS] neg_04_bad_iHi: dual-rejected by V1 and V2
+  [PASS] neg_05_bad_vHi: dual-rejected by V1 and V2
+  [PASS] neg_06_bad_vLo: dual-rejected by V1 and V2
+  [PASS] neg_07_truncated_tree: dual-rejected by V1 and V2
+  [PASS] neg_08_trailing_token: dual-rejected by V1 and V2
+  [PASS] neg_09_bad_split_dim: dual-rejected by V1 and V2
+  [PASS] neg_10_forged_rule0_leaf: dual-rejected by V1 and V2
+  [PASS] neg_11_flipped_hyperplane_L3: dual-rejected by V1 and V2
+  [PASS] neg_12_invalid_m2_mode: dual-rejected by V1 and V2
+ALL 13 TESTS PASSED (1 positive control + 12/12 dual-rejected negative controls).
+
+=== 3. Independent Verifier V1 (python3 verify_c42a_v1.py certificates/manifest.json) ===
+V1 PASS (SC=2^40): R_n >= 5044/10000 (1261/2500 = 0.5044) CERTIFIED
+  Slabs: 27, Leaves: 36513648, MaxDepth: 57
+  Rules: R0=1296611, R1=180, R2=30495, R3=35186362
+  M2 modes (8..10 Fam1, 11..13 Fam2): [0, 11662, 994, 9876, 0, 0, 0, 0, 34503259, 595102, 2249, 0, 69501, 24214]
+  SHA256: 4bf0d8bbbd2702efdeb3f417dcee572f0d10cdf1d3c59e53b123b548d4383115
+  Elapsed: 355234 ms
+
+=== 4. Algorithmically Orthogonal Verifier V2 (python3 verify_c42a_v2.py certificates/manifest.json) ===
+V2 PASS (decimal scale 10^15): R_n >= 5044/10000 (1261/2500 = 0.5044) CERTIFIED
+  Slabs: 27, Leaves: 36513648, MaxDepth: 57
+  Rules: R0=1296611, R1=180, R2=30495, R3=35186362
+  SHA256: 4bf0d8bbbd2702efdeb3f417dcee572f0d10cdf1d3c59e53b123b548d4383115
+  Elapsed: 1105625 ms
