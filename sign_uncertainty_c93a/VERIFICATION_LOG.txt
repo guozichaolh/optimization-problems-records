@@ -1,0 +1,19 @@
+# Verification Log -- sign_uncertainty_c93a (C_93 < 303219928565/10^12 = 0.303219928565*)
+
+Certificate: c93a_certificate.json (10935 bytes, SHA-256: 0319dbc6045eb3d16d4ee0472c3e20759ed1e625b14a34ff6efae8856523e943)
+Parameters: L_int=20 (80 degree-7 Bernstein pieces, 560 exact 64-bit dyadic integers),
+            lam=1905187/1000000, W_tail=2000, exact C^1/C^2 at all non-integer knots.
+
+## 1. Verifier V1 (verify_c93a_v1.py -- binary 2^128, Machin pi, binomial Bernstein, dyadic bisection)
+Command: python3 -B -O -I -S -W error verify_c93a_v1.py c93a_certificate.json
+Output: [V1] ALL 5 STAGES PASS: sha256=0319dbc6045eb3d1... L=20 u_panels=10935 w_panels=90026 tail_panels=2784 C_93<303219928565/1000000000000
+
+## 2. Verifier V2 (verify_c93a_v2.py -- decimal 10^40, Stormer-Gauss pi, de Casteljau, rotation-stepped trig, 3-way trisection; fractions/math/decimal/ast/re banned)
+Command: python3 -B -O -I -S -W error verify_c93a_v2.py c93a_certificate.json
+Output: [V2] ALL 5 STAGES PASS: sha256=0319dbc6045eb3d1... L=20 u_panels=14438 w_panels=101314 tail_panels=2691 C_93<303219928565/1000000000000
+
+## 3. Static AST & Hygiene Audit (audit_verifiers_ast.py)
+Output: AUDIT PASS: V1(21 defs) vs V2(23 defs) shared=0; 0 floats, 0 ast.Div, 0 assert, 0 banned imports, 0 CR.
+
+## 4. Hostile Negative-Control Suite (test_negative_controls.py)
+Output: ALL 12/12 NEGATIVE CONTROLS DUAL-REJECTED (18.1s)!
