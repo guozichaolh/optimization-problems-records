@@ -1,0 +1,38 @@
+AST AUDIT PASSED: 0 float/complex/truediv/negpow/assert/banned-import violations in verify_c10a.py
+Loaded certificate SHA-256: 86a61652f6cca268b4c9cc44c0e16af21c337bf4167996b9dfa98129abdd0f47
+=== C_10a ZERO-FLOAT EXACT VERIFICATION PASSED ===
+  Parameters:          N=361, B*=721, K=68, k=22, R=57/50, K_cut=190, M_arc=7301
+  Strip boxes:         P_main=36, arcsin(105 polys)=24348
+  Quadrature nodes:    2952 (Bernstein E_3, err <= 0.000000000000000100)
+  Kronecker pairs:     kept=12419, dropped=4893 (drop_mass=0.000000000712)
+  W_head_hat (<=N):    0.561925297689718
+  lam * E_hat:         0.000000015658297
+  lam * Lemma_compl:   0.000000003730541
+  L_hat (N..M_arc):    0.000000018259392
+  arcsin_tail (>M):    0.000000000136299
+  lam * err_C_unw:     0.000000001085655
+  lam * err_tail_CM:   0.000000001638122
+  Certified W_lo:      0.561925257181410
+  Exact certified K_G: 1.779596106813121
+  Claimed UB rational: 177959611/100000000 = 1.779596110000000
+  Live SOTA UB:        1.779597650000000
+  Strict beat vs SOTA: -0.000001540000000
+
+=== RUNNING 16 ADVERSARIAL NEGATIVE CONTROLS ===
+  [PASS REJECT] nc01_weight_sum_mismatch           -> Weights sum to 100000000000001 != 100000000000000
+  [PASS REJECT] nc02_zero_arcsin_weight            -> arcsin[0]: nonpositive weight
+  [PASS REJECT] nc03_arcsin_l1_violation           -> arcsin Q L1 norm 1000001/1000000 > 1
+  [PASS REJECT] nc04_arcsin_strip_violation        -> arcsin_Q[0]: |Re Q| >= 1 at midpoint
+  [PASS REJECT] nc05_arcsin_even_degree            -> arcsin[0]: non-canonical or non-odd degree key '2'
+  [PASS REJECT] nc06_P_contour_strip_violation     -> P_main: |Re Q| >= 9/10 at midpoint
+  [PASS REJECT] nc07_forged_overclaimed_ub         -> Certified K_G <= 1.779596106813 fails claimed_ub 1.779596000000
+  [PASS REJECT] nc08_not_beating_live_sota         -> claimed_ub 35591953/20000000 does not beat live SOTA 35591953/20000000
+  [PASS REJECT] nc09_corrupted_C10_deficit         -> Certified K_G <= 1.780360308031 fails claimed_ub 1.779596110000
+  [PASS REJECT] nc10_inflated_M0_row_deficit       -> Certified K_G <= 1.780129184650 fails claimed_ub 1.779596110000
+  [PASS REJECT] nc11_load_strict_json_float        -> Float literal forbidden in exact certificate JSON: 1.5
+  [PASS REJECT] nc12_load_strict_json_dup_key      -> Duplicate JSON key rejected: a
+  [PASS REJECT] nc13_favorable_C10_inflation       -> Row a=1 negative deficit Da=-115292120492030 violates M(a) >= sum C(a,b) consistency
+  [PASS REJECT] nc14_favorable_M0_deflation        -> Row a=0 negative deficit Da=-115292111522629 violates M(a) >= sum C(a,b) consistency
+  [PASS REJECT] nc15_upstream_e3_panel_reject      -> Panel bisection exceeded depth 14
+  [PASS REJECT] nc16_upstream_kron_overflow        -> kron_square_trunc input coeff |c| >= 2^50
+ALL 16/16 ADVERSARIAL NEGATIVE CONTROLS REJECTED CLEANLY!
