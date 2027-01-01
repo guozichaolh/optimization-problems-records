@@ -1,0 +1,25 @@
+Problem 50a (Quantum Max Cut) — Verification Log (v2, Conical-Collar 20-shell)
+==============================================================================
+
+1. AST Orthogonality & Zero-Float Audit:
+   Command: py -3.12 -B -O -I -S -W error audit_verifiers_ast.py
+   Result:  V1 (verify_c50a_v1.py): 0 violations, 48 top-level defs
+            V2 (verify_c50a_v2.py, fractions banned): 0 violations, 58 top-level defs
+            Shared non-main defs: 0 []
+            AST AUDIT PASS
+
+2. Verifier V1 (binary 2^96 / 2^160, Stormer-Gauss pi, base-2 exp, Newton isqrt, Q(-1)>0, L-to-R DFS):
+   Command: py -3.12 -B -O -I -S -W error verify_c50a_v1.py certificates/cert_c50a_v2.json
+   Result:  V1_PASS: {'claimed_lb': '313021/500000', 'components': 12, 'breakpoints': 50,
+            'leaves': 20748, 'counts': {'R1a': 6381, 'R1b': 12390, 'R2': 1976, 'R3': 1},
+            'max_depth': 16, 'min_margin_1e12': 336, 'elapsed_ms': 55764}
+
+3. Verifier V2 (decimal 10^28 / 10^48, no fractions, Machin pi, base-3 exp, binary isqrt, Q(+1)>0, R-to-L stack):
+   Command: py -3.12 -B -O -I -S -W error verify_c50a_v2.py certificates/cert_c50a_v2.json
+   Result:  V2_PASS: {'claimed_lb': '313021/500000', 'components': 12, 'breakpoints': 50,
+            'leaves': 20748, 'counts': {'R1a': 6381, 'R1b': 12390, 'R2': 1976, 'R3': 1},
+            'max_depth': 16, 'min_margin_1e12': 336, 'elapsed_ms': 67827}
+
+4. Adversarial Negative-Control & Positive-Control Suite:
+   Command: py -3.12 tests/test_verify_c50a.py
+   Result:  ALL TESTS PASS: 17/17 (1 positive + 16/16 dual-rejected negative controls)
