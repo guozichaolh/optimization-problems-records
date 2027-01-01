@@ -1,0 +1,15 @@
+﻿{
+  "mode": "monotone_renorm_cs",
+  "s_target": 64,
+  "B_max": 262144,
+  "B_max_late": 32768,
+  "late_s": 26,
+  "drop_bits": 48,
+  "target_bits": 52,
+  "claim": {
+    "B_num": 9083096588634722,
+    "B_den": 1000000000000000
+  },
+  "certified_floor_15": "9.083096588634722",
+  "elapsed_ms": 195751
+}

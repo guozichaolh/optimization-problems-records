@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+.env
+*.key
+*.pem

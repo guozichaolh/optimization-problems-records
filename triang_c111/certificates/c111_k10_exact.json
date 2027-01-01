@@ -1,0 +1,55 @@
+{
+  "description": "Exact zero-float recursive chain certificate for binary Koch chain K_10 (n=1024)",
+  "mode": "recursive_chain",
+  "verify_ntt_crosscheck": true,
+  "steps": [
+    {
+      "op": "base_I"
+    },
+    {
+      "op": "koch_step",
+      "src": 0
+    },
+    {
+      "op": "koch_step",
+      "src": 1
+    },
+    {
+      "op": "koch_step",
+      "src": 2
+    },
+    {
+      "op": "koch_step",
+      "src": 3
+    },
+    {
+      "op": "koch_step",
+      "src": 4
+    },
+    {
+      "op": "koch_step",
+      "src": 5
+    },
+    {
+      "op": "koch_step",
+      "src": 6
+    },
+    {
+      "op": "koch_step",
+      "src": 7
+    },
+    {
+      "op": "koch_step",
+      "src": 8
+    },
+    {
+      "op": "koch_step",
+      "src": 9
+    }
+  ],
+  "claim": {
+    "B_num": 9080887842,
+    "B_den": 1000000000,
+    "expected_n": 1024
+  }
+}

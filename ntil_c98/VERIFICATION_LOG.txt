@@ -1,0 +1,23 @@
+=== ntil_c98 VERIFICATION LOG (2027-01-01) ===
+
+1. Standalone Zero-Float Verifier Unit Tests & AST Self-Audit:
+   Command: python -m unittest discover -s tests -v
+   Output:
+     test_negative_controls (test_verify_ntil.TestVerifyNtil.test_negative_controls) ... ok
+     test_positive_rct4_n9 (test_verify_ntil.TestVerifyNtil.test_positive_rct4_n9) ... ok
+     test_positive_rot4_n4 (test_verify_ntil.TestVerifyNtil.test_positive_rot4_n4) ... ok
+     test_zero_float_audit (test_verify_ntil.TestVerifyNtil.test_zero_float_audit) ... ok
+     Ran 4 tests in 0.003s — OK (Exit code: 0)
+
+2. Exact Integer Verification of JSON Certificates:
+   - python verify_ntil.py ntil_276_480_rot4.json
+     PASS n=276 count=480 defect=72 symmetry=rot4 max_row=2 max_col=2
+   - python verify_ntil.py ntil_314_548_rot4.json
+     PASS n=314 count=548 defect=80 symmetry=rot4 max_row=2 max_col=2
+   - python verify_ntil.py ntil_380_660_rot4.json
+     PASS n=380 count=660 defect=100 symmetry=rot4 max_row=2 max_col=2
+
+3. RLE Round-Trip Decode & Re-Verification (export_rle.decode_rle -> verify_ntil.verify_configuration):
+   - ntil_276_480_rot4.rle: PASS (n=276, count=480, defect=72, symmetry=rot4, max_row=2, max_col=2)
+   - ntil_314_548_rot4.rle: PASS (n=314, count=548, defect=80, symmetry=rot4, max_row=2, max_col=2)
+   - ntil_380_660_rot4.rle: PASS (n=380, count=660, defect=100, symmetry=rot4, max_row=2, max_col=2)

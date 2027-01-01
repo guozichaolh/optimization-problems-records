@@ -1,0 +1,28 @@
+=== triang_c111 VERIFICATION LOG (2026-12-31) ===
+
+1. Zero-Float 32-Thread C# Certifier Replay (.NET 10.0.405, Release):
+   Command: C111Certifier.exe --s 64 --bmax 262144 --bmax-late 32768 --late-s 26 --drop 48 --out certificates/c111_k64_world_record.json
+   Build: 0 warnings, 0 errors (0.60s)
+   Output:
+     [SELF-TEST] Exact BigInteger DP coefficient-wise lower bound verified for K_1..K_8: PASS!
+     s=10 (B_u=   586, h_u=          1, B_l=   565, h_l=          1): certified C_111 > 9.080887842892281  (84ms)
+     s=15 (B_u=  5788, h_u=          1, B_l=  6099, h_l=          1): certified C_111 > 9.083034913221265  (721ms)
+     s=20 (B_u= 59486, h_u=          1, B_l= 57603, h_l=          1): certified C_111 > 9.083094417832177  (6330ms)
+     s=21 (B_u= 90061, h_u=          1, B_l= 94866, h_l=          1): certified C_111 > 9.083095624857036  (12011ms)
+     s=22 (B_u=148245, h_u=          1, B_l=143604, h_l=          1): certified C_111 > 9.083096046340831  (23225ms)
+     s=23 (B_u=224325, h_u=          1, B_l=236452, h_l=          1): certified C_111 > 9.083096348112564  (45111ms)
+     s=24 (B_u=184661, h_u=          2, B_l=178821, h_l=          2): certified C_111 > 9.083096453476769  (93458ms)
+     s=25 (B_u=139761, h_u=          4, B_l=147306, h_l=          4): certified C_111 > 9.083096528516661  (156622ms)
+     s=30 (B_u= 22327, h_u=        256, B_l= 21627, h_l=        256): certified C_111 > 9.083096586519366  (192866ms)
+     s=40 (B_u= 16765, h_u=      32768, B_l= 32486, h_l=      16384): certified C_111 > 9.083096588632655  (194488ms)
+     s=50 (B_u= 25156, h_u=    2097152, B_l= 24376, h_l=    2097152): certified C_111 > 9.083096588634720  (195151ms)
+     s=58 (B_u= 30271, h_u=   67108864, B_l= 29355, h_l=   67108864): certified C_111 > 9.083096588634722  (195486ms)
+     s=64 (B_u= 29277, h_u= 1073741824, B_l= 28372, h_l= 1073741824): certified C_111 > 9.083096588634722  (195750ms)
+   Exit code: 0
+
+2. Standalone Zero-Float Pure-Python 3 Stdlib Verifier & Unit Suite:
+   Command: python verify_c111.py certificates/c111_k10_exact.json
+   Output: VERIFIED C_111 > 9080887842/1000000000 (exact floor: 9.080887842892..., mode=recursive_chain, n=1024, V_bits=3260)
+   Command: python -m unittest discover -s tests -v
+   Output: Ran 20 tests in 7.322s — OK (includes Python AST zero-float audit, C# static zero-float audit, K_1..K_8 exact DP lower-bound check, K_15 Python/C# 12-digit exact agreement, K_24 coarsened check, and 9 hostile negative controls)
+   Exit code: 0

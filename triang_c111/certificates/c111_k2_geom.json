@@ -1,0 +1,44 @@
+{
+  "description": "Exact zero-float integer geometric coordinate certificate for binary Koch chain K_2 (n=4, 5 points)",
+  "mode": "geometric_gadget",
+  "points": [
+    [
+      0,
+      0
+    ],
+    [
+      25000000,
+      -49000000
+    ],
+    [
+      50000000,
+      -100000000
+    ],
+    [
+      75000000,
+      -49000000
+    ],
+    [
+      100000000,
+      0
+    ]
+  ],
+  "expected_poly": {
+    "1,2": 2,
+    "1,3": 4,
+    "1,4": 2,
+    "2,2": 2,
+    "2,3": 4,
+    "2,4": 2,
+    "3,2": 1,
+    "3,3": 2,
+    "3,4": 1,
+    "4,2": 1,
+    "4,3": 2,
+    "4,4": 1
+  },
+  "claim": {
+    "B_num": 8656787855,
+    "B_den": 1000000000
+  }
+}

@@ -1,0 +1,70 @@
+﻿=== 1. C# Solver Self-Test (12 checks) ===
+=== SidorenkoSolver Self-Test ===
+  [PASS] CertLow 5,000 random Pack/Add/Mul rigorous round-down checks
+  [PASS] CertLow32 5,000 random Add rigorous round-down checks
+  [PASS] N-poset (m=4)                      n= 4, w= 2, e(P)=5, selfConj=False, dualSym=True
+  [PASS] Disc R2=2 (n=9) tilt(1,1)          n= 9, w= 3, e(P)=687, selfConj=True, dualSym=True
+  [PASS] Disc R2=2 (n=9) tilt(2,1)          n= 9, w= 3, e(P)=687, selfConj=True, dualSym=True
+  [PASS] Disc R2=4 (n=13) tilt(1,1)         n=13, w= 5, e(P)=98009, selfConj=True, dualSym=True
+  [PASS] Disc R2=4 (n=13) tilt(2,1)         n=13, w= 5, e(P)=98009, selfConj=True, dualSym=True
+  [PASS] Square 4x4 (n=16) tilt(2,1)        n=16, w= 4, e(P)=6703797, selfConj=True, dualSym=True
+  [PASS] HalfDisc 4R2=18 (n=12) tilt(2,1)   n=16, w= 4, e(P)=6703797, selfConj=True, dualSym=True
+  [PASS] Asymmetric tri (n=10)              n=10, w= 4, e(P)=8730, selfConj=False, dualSym=False
+  [PASS] Disc R2=25 tilt(2,1) n=81: Cert64 relErr=5.68E-014, Cert32 relErr=5.96E-005, kappa=1.10642572 (t64=0.027s, t32=0.019s)
+  [PASS] OuterBoost N-poset (n=1..3), 2x3 (n=1..2), 3x3 (n=1..2), and 4x4 (n=1) match direct wreath product!
+ALL 12 SELF-TESTS PASSED!
+
+=== 2. Independent Zero-Float Verification: sq_p26_w17_t5_3 (N=237, W=17, CertLow64, 3x3+N^2) ===
+[PASS] sq_p26_w17_t5_3_t5_3 (n=237, self_conj=True, exact_dp=False, recheck_dp=False)
+  Certified base kappa_0    >= 1.138879942353379  (pure-int verified: 1138879942353/1000000000000)
+  Outer boost chain: 3x3(237->2133) -> N4(2133->8532) -> N4(8532->34128) (final N=34,128)
+  Certified final kappa     >= 1.143100053289700
+  Verified in 7.46s (ZERO floating-point error)
+
+=== 3. Independent Zero-Float Verification: uvsquircle_p260_w18_h_t5_3 (N=260, W=18, N^3 and 3x3+N^2) ===
+[PASS] uvsquircle_p2.60_w18_h_t5_3 (n=260, self_conj=True, exact_dp=False, recheck_dp=False)
+  Certified base kappa_0    >= 1.140654030097376  (pure-int verified: 1140654030097/1000000000000)
+  Outer boost chain: N4(260->1040) -> N4(1040->4160) -> N4(4160->16640) (final N=16,640)
+  Certified final kappa     >= 1.143396006526635
+  Verified in 0.20s (ZERO floating-point error)
+[PASS] uvsquircle_p2.60_w18_h_t5_3 (n=260, self_conj=True, exact_dp=False, recheck_dp=False)
+  Certified base kappa_0    >= 1.140654030097376  (pure-int verified: 1140654030097/1000000000000)
+  Outer boost chain: 3x3(260->2340) -> N4(2340->9360) -> N4(9360->37440) (final N=37,440)
+  Certified final kappa     >= 1.144595151594849
+  Verified in 9.68s (ZERO floating-point error)
+
+=== 4. Independent Zero-Float Verification: boxsquircle_p260_w18_n280_t5_3 (N=280, W=18, N^3 and 3x3+N^3) ===
+[PASS] boxsquircle_p260_w18_n280_t5_3 (n=280, self_conj=True, exact_dp=False, recheck_dp=False)
+  Certified base kappa_0    >= 1.141226679102676  (pure-int verified: 1141226679102/1000000000000)
+  Outer boost chain: N4(280->1120) -> N4(1120->4480) -> N4(4480->17920) (final N=17,920)
+  Certified final kappa     >= 1.143819466291630
+  Verified in 0.23s (ZERO floating-point error)
+[PASS] boxsquircle_p260_w18_n280_t5_3 (n=280, self_conj=True, exact_dp=False, recheck_dp=False)
+  Certified base kappa_0    >= 1.141226679102676  (pure-int verified: 1141226679102/1000000000000)
+  Outer boost chain: 3x3(280->2520) -> N4(2520->10080) -> N4(10080->40320) -> N4(40320->161280) (final N=161,280)
+  Certified final kappa     >= 1.144983104627169
+  Verified in 66.04s (ZERO floating-point error)
+
+=== 5. Independent Pure-Integer 4x4[-22,+68]+N^2 Verification (Python uint64 + C# CertWide cross-check) ===
+=== 4x4 Band Boost Report for boxsquircle_p260_w18_n280_t5_3 (n=280, band=[-22,+68], W=91, time=6.23s) ===
+  W_cert(4x4, 280) >= 226861784416278 * 2^8884
+  kappa (4x4 only)  = 1.145160435295
+  kappa (4x4 + N^2) = 1.145416334686
+=== 4x4 Band Boost Report for boxsquircle_p260_w18_n280_t5_3 (n=280, band=[-38,+124], W=163, time=32.59s) ===
+  W_cert(4x4, 280) >= 217758898280205 * 2^8885
+  kappa (4x4 only)  = 1.145493906864
+  kappa (4x4 + N^2) = 1.145749880773
+[PASS] boxsquircle_p260_w18_n280_t5_3 (n=280, self_conj=True, exact_dp=False, recheck_dp=False)
+  Certified base kappa_0    >= 1.141226679102676  (pure-int verified: 1141226679102/1000000000000)
+  Outer boost chain: 4x4(280->4480) -> N4(4480->17920) -> N4(17920->71680) (final N=71,680)
+  Certified final kappa     >= 1.145416334685820
+  Verified in 109.59s (ZERO floating-point error)
+
+=== 6. Independent Adversarial Review & Multi-Tier Boost Upgrade (2026-12-31) ===
+  [PASS] Updated C# Solver Self-Test: 12/12 checks passed (including 3x3/4x4/5x5 parallel t-layer cross-checks, HalfDisc label fixed to n=16)
+  [PASS] Updated Python Verifier Unit Tests: 5/5 checks passed (including test_5_numpy_band_and_chain)
+=== Boost Chain for boxsquircle_p260_w18_n280_t5_3 (n=280, base kappa_0=1.141226679103, threads=32) ===
+  [4x4 band=[-60,+220] W=281] 280 -> 4480: W_cert >= 220406321007562 * 2^8885, dLog=0.003737580, kappa=1.145500086552 (61.26s)
+  [3x3 band=[-220,+750] W=971] 4480 -> 40320: W_cert >= 279354012804260 * 2^63838, dLog=0.000311856, kappa=1.145857373608 (13.10s)
+  [N4 exact + 80-digit outward Decimal] 40320 -> 161280: certified kappa >= 1.145886856897885
+  (5x5 band=[-16,+56] W=73 probe: 280 -> 7000, kappa=1.144998723337 in 152.60s; narrow band trails converged 4x4)
