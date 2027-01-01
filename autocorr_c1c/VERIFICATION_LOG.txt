@@ -1,0 +1,77 @@
+=== 1. AST CROSS-AUDIT ===
+$ python3 -B -O -I -S audit_verifiers_ast.py
+V1 (verify_c1c_v1.py): 0 violations, 23 top-level defs
+V2 (verify_c1c_v2.py): 0 violations, 32 top-level defs (fractions banned)
+Shared non-main definitions between V1 and V2: 0
+=== AST CROSS-AUDIT PASSED (0 VIOLATIONS, 0 SHARED DEFS) ===
+
+=== 2. ZERO-FLOAT VERIFIER V1 (fractions.Fraction + Machin pi + Bernstein) ===
+$ python3 -B -O -I -S verify_c1c_v1.py certificates/c1c_record.json
+  r=60/2000 g=[  0,  6] dbl=1 margin*1e9 >= 33429
+  r=54/2000 g=[  6, 14] dbl=1 margin*1e9 >= 86029
+  r=48/2000 g=[ 14, 20] dbl=1 margin*1e9 >= 158836
+  r=44/2000 g=[ 20, 26] dbl=1 margin*1e9 >= 1117
+  r=40/2000 g=[ 26, 32] dbl=1 margin*1e9 >= 1579
+  r=38/2000 g=[ 32, 37] dbl=1 margin*1e9 >= 11575
+  r=36/2000 g=[ 37, 44] dbl=1 margin*1e9 >= 1801
+  r=34/2000 g=[ 44, 51] dbl=1 margin*1e9 >= 4528
+  r=32/2000 g=[ 51, 58] dbl=1 margin*1e9 >= 8724
+  r=30/2000 g=[ 58, 70] dbl=1 margin*1e9 >= 14354
+  r=28/2000 g=[ 70, 82] dbl=1 margin*1e9 >= 5076
+  r=26/2000 g=[ 82,102] dbl=1 margin*1e9 >= 8240
+  r=25/2000 g=[102,132] dbl=1 margin*1e9 >= 7111
+  r=25/2000 g=[132,155] dbl=0 margin*1e9 >= 273057
+  r=25/2000 g=[155,184] dbl=0 margin*1e9 >= 3091957
+  r=25/2000 g=[184,195] dbl=0 margin*1e9 >= 1077505
+  r=25/2000 g=[195,265] dbl=0 margin*1e9 >= 3385
+=== C_1c ZERO-FLOAT VERIFICATION V1 PASSED ===
+  Certificate SHA-256: 2a577949b9658f3f90ce7fc5ecc0d1fe46abf0b09e06ae0a6a4c2925eb5ce131
+  Kernel deg=24, Bernstein leaves=6, B <= 36
+  Minorants=56, Bernstein pieces=2692, Subboxes=3378
+  Min certified margin*1e9 >= 1117
+  Certified C_1c <= 20537/50000 < SOTA 205371/500000
+
+=== 3. ZERO-FLOAT, ZERO-FRACTIONS VERIFIER V2 (raw int pairs + Stormer-Gauss pi + Mobius-Descartes) ===
+$ python3 -B -O -I -S verify_c1c_v2.py certificates/c1c_record.json
+  r=60/2000 g=[  0,  6] dbl=1 margin*1e9 >= 33429
+  r=54/2000 g=[  6, 14] dbl=1 margin*1e9 >= 213623
+  r=48/2000 g=[ 14, 20] dbl=1 margin*1e9 >= 9807
+  r=44/2000 g=[ 20, 26] dbl=1 margin*1e9 >= 1203
+  r=40/2000 g=[ 26, 32] dbl=1 margin*1e9 >= 16188
+  r=38/2000 g=[ 32, 37] dbl=1 margin*1e9 >= 1933
+  r=36/2000 g=[ 37, 44] dbl=1 margin*1e9 >= 9475
+  r=34/2000 g=[ 44, 51] dbl=1 margin*1e9 >= 14923
+  r=32/2000 g=[ 51, 58] dbl=1 margin*1e9 >= 19814
+  r=30/2000 g=[ 58, 70] dbl=1 margin*1e9 >= 2002
+  r=28/2000 g=[ 70, 82] dbl=1 margin*1e9 >= 25263
+  r=26/2000 g=[ 82,102] dbl=1 margin*1e9 >= 18713
+  r=25/2000 g=[102,132] dbl=1 margin*1e9 >= 4123
+  r=25/2000 g=[132,155] dbl=0 margin*1e9 >= 273057
+  r=25/2000 g=[155,184] dbl=0 margin*1e9 >= 3091957
+  r=25/2000 g=[184,195] dbl=0 margin*1e9 >= 1077505
+  r=25/2000 g=[195,265] dbl=0 margin*1e9 >= 6627
+=== C_1c ZERO-FLOAT VERIFICATION V2 (NO FRACTIONS) PASSED ===
+  Certificate SHA-256: 2a577949b9658f3f90ce7fc5ecc0d1fe46abf0b09e06ae0a6a4c2925eb5ce131
+  Kernel deg=24, Descartes nodes=6, B <= 36
+  Minorants=56, Descartes nodes=2813, Subboxes=3904
+  Min certified margin*1e9 >= 1203
+  Certified C_1c <= 20537/50000 < SOTA 205371/500000
+
+=== 4. DUAL-VERIFIER POSITIVE + 12 PLANTED-ERROR NEGATIVE CONTROLS ===
+$ python3 -B -O -I -S tests/test_verify_c1c.py
+1. Positive control (main certificate):
+  [PASS] Positive control: V1 & V2 both CERTIFIED m=20537/50000 (sha256=2a577949b9658f3f...)
+2. Planted-error negative controls (12 cases):
+  [PASS] Negative control rejected by both V1 & V2: 01_sota_tie_rejected
+  [PASS] Negative control rejected by both V1 & V2: 02_float_literal_rejected
+  [PASS] Negative control rejected by both V1 & V2: 03_duplicate_key_rejected
+  [PASS] Negative control rejected by both V1 & V2: 04_negative_kernel_coeff
+  [PASS] Negative control rejected by both V1 & V2: 05_kernel_sum_mismatch
+  [PASS] Negative control rejected by both V1 & V2: 06_kernel_B_exceeded
+  [PASS] Negative control rejected by both V1 & V2: 07_kernel_positivity_violated
+  [PASS] Negative control rejected by both V1 & V2: 08_minorant_pointwise_violated
+  [PASS] Negative control rejected by both V1 & V2: 09_arc_knot_invalid
+  [PASS] Negative control rejected by both V1 & V2: 10_non_monotone_radius
+  [PASS] Negative control rejected by both V1 & V2: 11_plan_coverage_gap
+  [PASS] Negative control rejected by both V1 & V2: 12_final_g_hi_incomplete
+=== ALL 13 TESTS PASSED (1 POSITIVE + 12/12 DUAL-REJECTED NEGATIVE CONTROLS) ===
