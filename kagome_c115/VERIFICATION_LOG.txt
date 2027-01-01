@@ -1,0 +1,28 @@
+=== kagome_c115 VERIFICATION LOG (2027-01-01) ===
+
+1. Zero-Float C# Certifier Build (.NET 10.0.405, Release):
+   Command: dotnet build cs/C115Verifier/C115Verifier.csproj -c Release
+   Build: 0 warnings, 0 errors
+
+2. Pure-Python 3 Stdlib Exact Integer Replay (3hex baseline certificates):
+   Command: python verify_c115.py certificates/c115_3hex_L_524342.json
+   Output:
+     VERIFIED C_115 LOWER BOUND p = 52434200/100000000 (patch=3hex, orbits=8767, deg=10, entries=173, min_coeff=1275167733455060829353428542916073837767907145851167147332115790531211148346877217431965189633418494879245103247536463418737033632692527936499225412579397639103564753861332529968291102684031800597894172140339525982796204245187466329983019325196129765357037381429792642747596800000000000000000000000000000000000000000000000000000000000000000000000000)
+   Command: python verify_c115.py certificates/c115_3hex_U_524531.json
+   Output:
+     VERIFIED C_115 UPPER BOUND p = 52453100/100000000 (patch=3hex, orbits=8767, deg=10, entries=119, min_coeff=14713487638125797886722601590743255664220536826575615192774154169781861096454740853528130549559499677765184688778989867340547617785239995220556835403489416140382957286851727991248341185515500820133467834450321886971901417366449609881287535838881337729740301483126339550365375891648867797851562500000000000000000000000000000000000000000000000000000000000000000000)
+   Exit code: 0
+
+3. Zero-Float Int128 Directed-Rounding Replay (6hex_tri champion certificates, 648,906 D_3 orbits each):
+   Command: C115Verifier --mode verify-interval --cert certificates/c115_6hex_L_5243738.json
+   Output:
+     [C# ZERO-FLOAT INT128 VERIFIED] patch=6hex_tri, sigma=+1, P=52437380/100000000, orbits=648906, deg=19, entries=47368, min_lo=396154820740647033762, min_hi=396154820750655705044, scale=2^96 (10140ms)
+   Command: C115Verifier --mode verify-interval --cert certificates/c115_6hex_U_5244703.json
+   Output:
+     [C# ZERO-FLOAT INT128 VERIFIED] patch=6hex_tri, sigma=-1, P=52447030/100000000, orbits=648906, deg=19, entries=51968, min_lo=1343286965275743481290, min_hi=1343286965277203699327, scale=2^96 (10663ms)
+   Exit code: 0
+
+4. Self-Contained Package Unit Test Suite:
+   Command: python -m unittest -v tests/test_verify_c115.py
+   Output: Ran 20 tests in 232.9s -- OK (includes Python AST zero-float audit, C# static zero-float audit across all 4 .cs files, D_3 & M14 hub geometry checks, 3-way exact Python/C# BigInteger/Int128 cross-verification, both 6hex_tri champion verifications, and 12 hostile negative controls)
+   Exit code: 0
