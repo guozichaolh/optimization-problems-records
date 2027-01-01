@@ -28,9 +28,9 @@ This bound improves on [RW2023] by $+1.588635 \times 10^{-6}$ and improves on th
 - `verify_c111.py` — `7757e32c2573aaf603aec1879cfeac7d0fa99ea214a007efc772c0571ee4ffdb`
 - `solver/c111_solver.py` — `685823d6d6015c622b499219c2fbdc1d3d473368ed2214ff99bbd15a0ac79efb`
 - `certificates/c111_k64_world_record.json` — `eaa0c4597efb1beb68968f117b598e37ef5025e4cdaec40157df2538e017eaca`
-- `certificates/c111_k10_exact.json` — `37b428d149cf267cf7e4faa24614f8d9dc90a61cfdac1d7fcf0d0813af9891cd`
-- `certificates/c111_k2_geom.json` — `f8ad06f597a85d3532636eebd1ea67d8932538caf0a44e49aa847b16021777dd`
-- `certificates/c111_k3_geom.json` — `c0118bd61d291a058ddbe51cdafe35ebf845f29058e7639de31bfc7bad608707`
+- `certificates/c111_k10_exact.json` — `efc08e9c4303637c4fb83144332f49eeb6788733e77ef51fa311c96e1abc184a`
+- `certificates/c111_k2_geom.json` — `12fa590f8068a1a691309debc90afb254ebf49e39ac0880356d0a61b49f24aa6`
+- `certificates/c111_k3_geom.json` — `56b315ea70b69397da6862080e4ee9ed06005fb0386e824437937d1905d13a2b`
 - `tests/test_verify_c111.py` — `285319be66a4a95f66debb871d9ac6a4e53d751241b38faef2915875c15ac9e0`
 
 ## AI Assistance Disclosure
