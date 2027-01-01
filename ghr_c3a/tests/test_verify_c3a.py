@@ -118,9 +118,9 @@ def main():
     rc2, out2, err2 = run_verifier(V2_PATH, CERT_PATH)
     if rc1 != 0 or rc2 != 0:
         raise RuntimeError(f"Positive control failed: V1={rc1} ({err1}), V2={rc2} ({err2})")
-    if "186742211462140/143371105730913" not in out1 or "186742211462140/143371105730913" not in out2:
+    if "62009489693443/47671411513064" not in out1 or "62009489693443/47671411513064" not in out2:
         raise RuntimeError(f"Bound mismatch: {out1} vs {out2}")
-    print("[PASS] 01_positive_control (V1 & V2 agree on exact bound 186742211462140/143371105730913)")
+    print("[PASS] 01_positive_control (V1 & V2 agree on exact bound 62009489693443/47671411513064)")
     passed += 1
 
     neg_muts = [

@@ -1,4 +1,4 @@
-=== ghr_c3a Machine Verification Log ===
+=== ghr_c3a v2 Machine Verification Log ===
 
 --- AST Audit ---
 V1 (verify_c3a_v1.py): 0 violations, 18 top-level defs
@@ -7,13 +7,13 @@ Shared non-main defs: 0 []
 AST AUDIT PASS: 0 violations, 0 shared non-main defs.
 
 --- Verifier V1 ---
-V1_PASS: {'P_int': 99999999999686, 'Q_int': 143371105730913, 'lambda': '143371105730913/99999999999686', 'lambda_dec': '1.433711057313631', 'C_3a': '186742211462140/143371105730913', 'C_3a_dec': '1.302509389950778', 'subs': 164, 'elapsed_ms': 15}
+V1_PASS: {'P_int': 99999999998055, 'Q_int': 143014234539192, 'lambda': '47671411513064/33333333332685', 'lambda_dec': '1.430142345419736', 'C_3a': '62009489693443/47671411513064', 'C_3a_dec': '1.300768903736986', 'subs': 367, 'elapsed_ms': 14}
 
 --- Verifier V2 ---
-V2_PASS: {'P_int': 99999999999686, 'Q_int': 143371105730913, 'lambda': '143371105730913/99999999999686', 'lambda_dec': '1.433711057313631', 'C_3a': '186742211462140/143371105730913', 'C_3a_dec': '1.302509389950778', 'subs': 164, 'elapsed_ms': 16}
+V2_PASS: {'P_int': 99999999998055, 'Q_int': 143014234539192, 'lambda': '47671411513064/33333333332685', 'lambda_dec': '1.430142345419736', 'C_3a': '62009489693443/47671411513064', 'C_3a_dec': '1.300768903736986', 'subs': 367, 'elapsed_ms': 15}
 
 --- Test Suite (15/15) ---
-[PASS] 01_positive_control (V1 & V2 agree on exact bound 186742211462140/143371105730913)
+[PASS] 01_positive_control (V1 & V2 agree on exact bound 62009489693443/47671411513064)
 [PASS] 02_neg_grid_weight (dual-rejected: V1 rc=1, V2 rc=1)
 [PASS] 03_neg_cone_weight (dual-rejected: V1 rc=1, V2 rc=1)
 [PASS] 04_tamper_P_int (dual-rejected: V1 rc=1, V2 rc=1)
