@@ -1,0 +1,31 @@
+=== ghr_c3a Machine Verification Log ===
+
+--- AST Audit ---
+V1 (verify_c3a_v1.py): 0 violations, 18 top-level defs
+V2 (verify_c3a_v2.py, fractions banned): 0 violations, 16 top-level defs
+Shared non-main defs: 0 []
+AST AUDIT PASS: 0 violations, 0 shared non-main defs.
+
+--- Verifier V1 ---
+V1_PASS: {'P_int': 99999999999686, 'Q_int': 143371105730913, 'lambda': '143371105730913/99999999999686', 'lambda_dec': '1.433711057313631', 'C_3a': '186742211462140/143371105730913', 'C_3a_dec': '1.302509389950778', 'subs': 164, 'elapsed_ms': 15}
+
+--- Verifier V2 ---
+V2_PASS: {'P_int': 99999999999686, 'Q_int': 143371105730913, 'lambda': '143371105730913/99999999999686', 'lambda_dec': '1.433711057313631', 'C_3a': '186742211462140/143371105730913', 'C_3a_dec': '1.302509389950778', 'subs': 164, 'elapsed_ms': 16}
+
+--- Test Suite (15/15) ---
+[PASS] 01_positive_control (V1 & V2 agree on exact bound 186742211462140/143371105730913)
+[PASS] 02_neg_grid_weight (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 03_neg_cone_weight (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 04_tamper_P_int (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 05_tamper_Q_int (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 06_scale_2_rejected (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 07_corrupt_anchor_wit (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 08_corrupt_ns5_mask_coeff (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 09_corrupt_ns5_witness (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 10_corrupt_submod_witness (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 11_corrupt_s3_perm (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 12_corrupt_m5_new_k (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 13_drop_grid_row (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 14_bool_injection (dual-rejected: V1 rc=1, V2 rc=1)
+[PASS] 15_float_injection (dual-rejected: V1 rc=1, V2 rc=1)
+TEST_SUITE_PASS: 15/15 checks passed (1 positive + 14 dual-rejected negative controls).
