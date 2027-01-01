@@ -1,0 +1,45 @@
+# Verification Log -- lieb_oxford_c116a (C_LO < 1450787519641/1000000000000 = 1.450787519641*)
+
+Certificate: c116a_certificate.json (319889 bytes, SHA-256: 100e3f66ebaaa783278fe35888ef9d51f6d395c2df367e0eba84fb5bb437eee4)
+Parameters: delta = 13/4000000 (3250/10^9), tau = 151/250 (0.6040, N=64, 174 pairs),
+            kappa = 779635571/10^9, rows = 137, spike_boxes = 1982
+
+## 1. Unmodified Upstream Verifier V1 (verify_c116a_v1.py -- binary 2^64, Machin pi, Fraction Bernstein)
+Command: python verify_c116a_v1.py c116a_certificate.json
+Result: ALL 7 STAGES PASS (wall ~37s)
+Output: PASS rows=137 boxes=1982 delta=13/4000000 C_LO<1450787519641/1000000000000
+
+## 2. Unmodified Upstream Verifier V2 (verify_c116a_v2.py -- decimal 10^20, Stormer-Gauss pi, pure-integer de Casteljau, fractions banned)
+Command: python verify_c116a_v2.py c116a_certificate.json
+Result: ALL 7 STAGES PASS (wall ~66s), exact 1:1 agreement with V1
+sha256=100e3f66ebaaa783278fe35888ef9d51f6d395c2df367e0eba84fb5bb437eee4
+
+## 3. Static AST & Hygiene Audit (audit_verifiers_ast.py)
+AUDIT PASS: V1(44 defs) vs V2(65 defs) shared=0; 0 floats, 0 ast.Div, 0 assert, 0 banned imports, 0 CR, 0 em/en dashes, 0 local path leaks.
+
+## 4. Negative-Control Mutation Suite (test_negative_controls.py)
+[PASS 01/24] 01_json_float_literal          V1(rc=1) V2(rc=1)
+[PASS 02/24] 02_json_nan_constant           V1(rc=1) V2(rc=1)
+[PASS 03/24] 03_bad_schema                  V1(rc=1) V2(rc=1)
+[PASS 04/24] 04_bad_z0                      V1(rc=1) V2(rc=1)
+[PASS 05/24] 05_rs_below_sqrt3_2            V1(rc=1) V2(rc=1)
+[PASS 06/24] 06_kappa_below_rogers          V1(rc=1) V2(rc=1)
+[PASS 07/24] 07_ub_too_tight                V1(rc=1) V2(rc=1)
+[PASS 08/24] 08_delta_mismatch_ub           V1(rc=1) V2(rc=1)
+[PASS 09/24] 09_variance_e_gt_half          V1(rc=1) V2(rc=1)
+[PASS 10/24] 10_variance_pointwise_fail     V1(rc=1) V2(rc=1)
+[PASS 11/24] 11_variance_tau_too_large      V1(rc=1) V2(rc=1)
+[PASS 12/24] 12_variance_missing_row        V1(rc=1) V2(rc=1)
+[PASS 13/24] 13_budget_share_sum_10001      V1(rc=1) V2(rc=1)
+[PASS 14/24] 14_budget_negative_share       V1(rc=1) V2(rc=1)
+[PASS 15/24] 15_budget_short_range_exceeded V1(rc=1) V2(rc=1)
+[PASS 16/24] 16_rho_below_108               V1(rc=1) V2(rc=1)
+[PASS 17/24] 17_row0_bp_nonzero             V1(rc=1) V2(rc=1)
+[PASS 18/24] 18_row_coverage_gap            V1(rc=1) V2(rc=1)
+[PASS 19/24] 19_last_row_rp_nonzero         V1(rc=1) V2(rc=1)
+[PASS 20/24] 20_row_m_out_gt_m_in           V1(rc=1) V2(rc=1)
+[PASS 21/24] 21_row_rmax_le_bp              V1(rc=1) V2(rc=1)
+[PASS 22/24] 22_row0_phi_below_delta        V1(rc=1) V2(rc=1)
+[PASS 23/24] 23_spike_uncovered_bin         V1(rc=1) V2(rc=1)
+[PASS 24/24] 24_spike_witness_zero_q        V1(rc=1) V2(rc=1)
+ALL 24/24 HOSTILE NEGATIVE CONTROLS REJECTED BY BOTH V1 AND V2 (522.8s)!
