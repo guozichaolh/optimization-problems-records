@@ -1,0 +1,25 @@
+=== 1. AST Cross-Audit (python3 -B -O -I -S audit_verifiers_ast.py) ===
+V1 (verify_c10b.py): 0 violations (41 top-level defs)
+V2 (verify_c10b_v2.py): 0 violations (45 top-level defs, fractions banned)
+Shared non-main definitions: 0
+AST CROSS-AUDIT: PASS
+
+=== 2. Verifier V1 Replay (python3 -B -O -I -S verify_c10b.py certificates/c10b_record.json) ===
+AST zero-float self-audit: PASS (0 violations)
+Branches: {'RealRho': 77, 'DMono': 2, 'SmoothZeroQuad': 7} (Cauchy boxes=5555, SZQ disk boxes=155659)
+Q0_lo    = 0.711796658295822
+rem_hi   = 0.000000060191263
+tail_hi  = 0.000000000190842
+M_lo     = 0.711796597913716
+1/M_lo  <= 1.404895728542410
+CERTIFIED: K_G^C < 140489573/100000000 (strict margin verified in exact integer arithmetic)
+
+=== 3. Verifier V2 Replay (python3 -B -O -I -S verify_c10b_v2.py certificates/c10b_record.json) ===
+V2 AST zero-float & zero-fractions self-audit: PASS (0 violations)
+Branches: {'RealRho': 77, 'DMono': 2, 'SmoothZeroQuad': 7} (Cauchy boxes=5555, SZQ scalar |H|^2 boxes=156591)
+Q0_lo    = 0.711796658295822
+rem_hi   = 0.000000060191263
+tail_hi  = 0.000000000190842
+M_lo     = 0.711796597913716
+1/M_lo  <= 1.404895728542410
+CERTIFIED_V2: K_G^C < 140489573/100000000
