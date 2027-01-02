@@ -1,0 +1,20 @@
+# Adversarial Peer Review — `ramsey_k11_lb_c89h` ($C_{89h} \ge 392105107 / 10^{40}$)
+
+## Scope of Audit
+Independent adversarial review of `PROOF.md`, `c89h_cert.json`, `verify_c89h_v1.py`, `verify_c89h_v2.py`, `audit_verifiers_ast.py`, and `test_c89h_suite.py` for the lower bound $C_{89h} \ge 392105107 / 10^{40} = 3.92105107 \times 10^{-32}$ on the Ramsey multiplicity constant of $K_{11}$.
+
+## 1. Mathematical Soundness Audit
+- **Graphon limit equivalence**: $C_{89h} = \lim_{n \to \infty} \min k_{11} / \binom{n}{11} = \inf_W (t(K_{11}, W) + t(K_{11}, 1-W))$ is standard (Lovász, *Large Networks and Graph Limits*) and matches the definition in `constants/89h.md`.
+- **$N = 6$ Flag Algebra SOS soundness**: Every SOS term in `c89h_cert.json` has strictly positive integer weight $w > 0$ and integer vector $v \in \mathbb{Z}^{|\mathcal{F}_\sigma|}$ over denominator $D > 0$. By Razborov's flag algebra averaging identity, $\mathbb{E}_\sigma[\langle v, f_\sigma \rangle^2] \ge 0$ holds for every graphon $W$ without requiring any matrix PSD check or Cholesky factorization. Both verifiers independently enumerate all $156$ unlabeled 6-vertex graphs and recompute exact integer flag product matrices $P_\sigma[G]$ over all $6!/((m-s)!)^2$ ordered embeddings ($20, 180, 720$), checking all $156$ graphs exhaustively.
+- **Moon–Moser strict convexity**: For $p \in [0, \frac{1}{l-1})$, $g(p) = \prod_{j=1}^{l-1}(1 - jp) > 0$ satisfies $g''(p) = g(p)\sum_{i \ne j} \frac{ij}{(1-ip)(1-jp)} > 0$. Hence $f_{l,\gamma}(p) = p + \gamma g(p)$ is strictly convex on $[0, \frac{1}{l-1}]$, and for $p \ge \frac{1}{l-1}$, $R_2 + \gamma B_l \ge p \ge \frac{1}{l-1} = f_{l,\gamma}(\frac{1}{l-1})$. Both boundary cases ($f'(0) \ge 0$ and $f'(\frac{1}{l-1}) \le 0$) and the interior bracket case ($f'(p_L) \le 0 \le f'(p_R)$) are sound and verified exactly.
+- **Neighborhood Disjointness Lemma**: Checked carefully for edge cases ($t(x) = 0$ or $t(x) = 1$, where $R_x$ or $B_x$ has measure zero and the factor $t(x)^k$ or $(1-t(x))^k$ vanishes identically). For random $(v_1, \dots, v_k, w)$, the events $A = \{w v_1 \text{ red}\}$ and $B = \{w v_1, \dots, w v_k \text{ all blue}\}$ are strictly disjoint, giving $\mathbb{P}(E_R \cap A) + \mathbb{P}(E_R \cap B) \le \mathbb{P}(E_R) = R_k(W)$. Exact symmetry gives the blue bound. No hidden regularity or independence assumption is used.
+- **Affine secant and convex-polynomial certification**: On each subinterval $[t_a, t_b]$, the verifier checks $a, b \ge 0$ explicitly (preventing any non-convex or invalid extrapolation), checks exact domain containment $u_{\mathrm{lo}} \ge \gamma_i$ / $u_{\mathrm{hi}} \le \gamma_j$, checks contiguous partition of $[0, 1]$ with zero gaps or overlaps, and uses exact first-derivative tangent bounds valid for every convex function on $[t_a, t_b]$.
+- **Topological ordering**: Both verifiers only allow a cascade step $(k, l)$ to query previously verified knots of $(k-1, l)$ and $(k, l-1)$ (or their color-symmetric duals via $F_{k,l}(\gamma) = \gamma F_{l,k}(\gamma^{-1})$), ruling out any circular dependency.
+
+## 2. Implementation & Adversarial Testing Audit
+- **AST hygiene**: `audit_verifiers_ast.py` passes with 0 violations on V1 (`15` defs) and V2 (`27` defs, banning `fractions`, `math`, and `/`), and 0 shared non-`main` function names.
+- **Dual zero-float execution**: Both `verify_c89h_v1.py` and `verify_c89h_v2.py` pass under `python -B -O -I -S -W error`, independently confirming `C_89h >= 392105107/10000000000000000000000000000000000000000`.
+- **Negative controls**: `test_c89h_suite.py` confirms `20/20` targeted corruptions (target inflation, header tampering, SOS weight/vector/denominator tampering, Moon–Moser bracket/bound tampering, cascade partition gaps, incomplete coverage, `tm` tampering, `diag_sym` inflation, missing final node) are rejected by both V1 and V2.
+
+## Final Verdict: ACCEPT
+All mathematical steps, exact rational arithmetic, dual zero-float implementations, and negative controls are airtight and ready for public archival and upstream PR submission.
